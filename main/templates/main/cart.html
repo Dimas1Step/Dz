@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Кошик{% endblock %}
+{% block content %}
+<div class="container my-5">
+  <h2 class="mb-4 fw-bold text-primary text-center">Ваш кошик</h2>
+  {% if cart %}
+    <div class="table-responsive">
+      <table class="table table-striped align-middle shadow-sm">
+        <thead class="table-primary">
+          <tr>
+            <th>Назва</th>
+            <th>Ціна</th>
+            <th>Кількість</th>
+            <th>Разом</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in cart.values %}
+          <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.price }} грн</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.total }} грн</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="d-flex justify-content-between align-items-center mt-4">
+      <h4 class="mb-0">Загальна сума: <span class="text-success fw-bold">{{ total }} грн</span></h4>
+      <a href="/" class="btn btn-outline-secondary btn-lg">Вийти з кошика</a>
+    </div>
+  {% else %}
+    <p class="fs-5 text-muted text-center">Ваш кошик порожній</p>
+    <div class="text-center mt-4">
+      <a href="/" class="btn btn-primary btn-lg">Повернутись до магазину</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

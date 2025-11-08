@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Магазин{% endblock %}
+{% block content %}
+<div class="container my-5">
+  <h1 class="text-center mb-5 fw-bold text-primary">Товари</h1>
+  <div class="d-flex flex-wrap justify-content-center gap-4">
+    {% for item in products %}
+      <div class="card" style="width: 18rem;">
+        <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.name }}">
+        <div class="card-body text-center">
+          <h5 class="card-title fw-bold">{{ item.name }}</h5>
+          <p class="text-muted">{{ item.short_description }}</p>
+          <p class="fw-bold text-success fs-5">{{ item.price }} грн</p>
+          <div class="d-flex justify-content-center gap-2">
+            <a href="{% url 'product_page' item.id %}" class="btn btn-primary btn-sm px-3">Детальніше</a>
+            <a href="{% url 'add_to_cart' item.id %}" class="btn btn-success btn-sm px-3">Додати в кошик</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>Товари поки що відсутні.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
